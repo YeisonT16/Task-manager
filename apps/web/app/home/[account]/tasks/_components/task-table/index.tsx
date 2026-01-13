@@ -1,0 +1,1 @@
+export { TaskTableClient } from './task-table.client'

@@ -18,6 +18,7 @@ import { HomeMobileNavigation } from './_components/home-mobile-navigation';
 import { HomeSidebar } from './_components/home-sidebar';
 import { loadUserWorkspace } from './_lib/server/load-user-workspace';
 
+
 function UserHomeLayout({ children }: React.PropsWithChildren) {
   const state = use(getLayoutState());
 
@@ -40,6 +41,7 @@ function SidebarLayout({ children }: React.PropsWithChildren) {
         <Page style={'sidebar'}>
           <PageNavigation>
             <HomeSidebar workspace={workspace} />
+            
           </PageNavigation>
 
           <PageMobileNavigation className={'flex items-center justify-between'}>

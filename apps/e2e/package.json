@@ -6,7 +6,8 @@
   "scripts": {
     "report": "playwright show-report",
     "test": "playwright test --max-failures=1",
-    "test:ui": "playwright test --ui"
+    "test:ui": "playwright test --ui",
+    "codegen": "playwright codegen http://localhost:3000"
   },
   "keywords": [],
   "author": "",

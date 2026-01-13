@@ -6,6 +6,9 @@ import { withI18n } from '~/lib/i18n/with-i18n';
 
 // local imports
 import { HomeLayoutPageHeader } from './_components/home-page-header';
+import { DashboardDemo } from '../[account]/_components/dashboard-demo';
+
+import { loadUserWorkspace } from './_lib/server/load-user-workspace';
 
 export const generateMetadata = async () => {
   const i18n = await createI18nServerInstance();
@@ -24,7 +27,10 @@ function UserHomePage() {
         description={<Trans i18nKey={'common:homeTabDescription'} />}
       />
 
-      <PageBody></PageBody>
+      <PageBody>
+        <DashboardDemo />
+        
+      </PageBody>
     </>
   );
 }

@@ -310,3 +310,32 @@ create policy accounts_memberships_delete on public.accounts_memberships for del
   )
   or public.can_action_account_member (account_id, user_id)
 );
+
+-- ---------------------------------------------------------
+-- BACKFILL: asegurar que cada owner sea miembro de su cuenta
+-- ---------------------------------------------------------
+
+insert into public.accounts_memberships (
+  user_id,
+  account_id,
+  account_role,
+  created_at,
+  updated_at,
+  created_by,
+  updated_by
+)
+select
+  a.primary_owner_user_id as user_id,
+  a.id as account_id, 
+  public.get_upper_system_role() as account_role,
+  now() as created_at,
+  now() as updated_at,
+  a.primary_owner_user_id as created_by,
+  a.primary_owner_user_id as updated_by
+from
+  public.accounts a
+  left join public.accounts_memberships am 
+    on am.user_id = a.primary_owner_user_id
+    and am.account_id = a.id
+where am.user_id is null;
+

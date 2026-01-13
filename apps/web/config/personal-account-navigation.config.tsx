@@ -1,10 +1,12 @@
-import { CreditCard, Home, User } from 'lucide-react';
+import { CreditCard, FolderTree, Home, ListTodo, User  } from 'lucide-react';
 import { z } from 'zod';
 
 import { NavigationConfigSchema } from '@kit/ui/navigation-schema';
 
 import featureFlagsConfig from '~/config/feature-flags.config';
 import pathsConfig from '~/config/paths.config';
+
+
 
 const iconClasses = 'w-4';
 
@@ -18,6 +20,18 @@ const routes = [
         Icon: <Home className={iconClasses} />,
         end: true,
       },
+      {
+        label: 'common:routes.tasks',
+        path: pathsConfig.app.personalTasks,
+        Icon: <ListTodo className={iconClasses} />,
+        end: true,
+      },
+      {
+        label: 'common:routes.projects',
+        path: pathsConfig.app.personalAccountProjects,
+        Icon: <FolderTree className={iconClasses} />,
+        end:true,
+      }
     ],
   },
   {

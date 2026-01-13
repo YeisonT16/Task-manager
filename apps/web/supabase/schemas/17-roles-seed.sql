@@ -6,19 +6,12 @@
  */
 
 -- Seed the roles table with default roles 'owner' and 'member'
-insert into public.roles(
-    name,
-    hierarchy_level)
-values (
-           'owner',
-           1);
+insert into public.roles (name, hierarchy_level)
+values
+  ('owner', 1),
+  ('member', 2)
+on conflict (name) do nothing;
 
-insert into public.roles(
-    name,
-    hierarchy_level)
-values (
-           'member',
-           2);
 
 -- We seed the role_permissions table with the default roles and permissions
 insert into public.role_permissions(
@@ -44,4 +37,5 @@ values (
            'settings.manage'),
        (
            'member',
-           'invites.manage');
+           'invites.manage')
+on conflict (role, permission) do nothing;

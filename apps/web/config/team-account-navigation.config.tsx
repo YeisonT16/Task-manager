@@ -1,4 +1,4 @@
-import { CreditCard, LayoutDashboard, Settings, Users } from 'lucide-react';
+import { CreditCard, LayoutDashboard, ListTodo, Settings, Users, FolderTree } from 'lucide-react';
 
 import { NavigationConfigSchema } from '@kit/ui/navigation-schema';
 
@@ -17,6 +17,18 @@ const getRoutes = (account: string) => [
         Icon: <LayoutDashboard className={iconClasses} />,
         end: true,
       },
+      {
+        label: 'common:routes.tasks',
+        path: pathsConfig.app.tasks.replace('[account]', account),
+        Icon: <ListTodo className={iconClasses} />,
+        end: true,
+      },
+      {
+        label: 'common:routes.projects',
+        path: pathsConfig.app.projects.replace('[account]', account),
+        Icon: <FolderTree className={iconClasses}/>,
+        end: true,
+      }
     ],
   },
   {

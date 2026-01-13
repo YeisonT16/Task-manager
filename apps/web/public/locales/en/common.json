@@ -58,6 +58,8 @@
   "back": "Back",
   "routes": {
     "home": "Home",
+    "tasks": "Tasks",
+    "projects": "Projects",
     "account": "Account",
     "members": "Members",
     "billing": "Billing",
@@ -66,6 +68,7 @@
     "profile": "Profile",
     "application": "Application"
   },
+  "tasksTabLabel": "Tasks",
   "roles": {
     "owner": {
       "label": "Owner"
@@ -74,6 +77,7 @@
       "label": "Member"
     }
   },
+
   "otp": {
     "requestVerificationCode": "Request Verification Code",
     "requestVerificationCodeDescription": "We must verify your identity to continue with this action. We'll send a verification code to the email address {{email}}.",

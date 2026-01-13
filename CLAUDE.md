@@ -43,7 +43,8 @@ pnpm build                  # Build all apps
 pnpm supabase:web:start     # Start Supabase locally
 pnpm supabase:web:reset     # Reset with latest schema
 pnpm supabase:web:typegen   # Generate TypeScript types
-pnpm --filter web supabase:db:diff  # Create migration
+pnpm --filter web supabase:db:diff  # Create migration # ej: pnpm --filter web supabase:db:diff --file 22-projects.sql or backfill-primary-owner-memberships
+
 ```
 
 ### Code Quality
