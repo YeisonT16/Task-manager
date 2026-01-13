@@ -596,7 +596,7 @@ export const envVariables: EnvVariableModel[] = [
     name: 'STRIPE_SECRET_KEY',
     description: 'Your Stripe secret key.',
     category: 'Billing',
-    hint: `Ex. REDACTED`,
+    hint: `Ex. STRIPE_TEST_KEY`,
     secret: true,
     type: 'string',
     contextualValidation: {
