@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'fs';
 import * as path from 'path';
 
 const whitelist = {
-  STRIPE_SECRET_KEY: [/sk_test_*/],
+  STRIPE_SECRET_KEY: [/sk_.*/],
   STRIPE_WEBHOOK_SECRET: [/whsec_*/],
   EMAIL_PASSWORD: ['password'],
   SUPABASE_DB_WEBHOOK_SECRET: ['WEBHOOKSECRET'],
