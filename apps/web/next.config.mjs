@@ -1,8 +1,15 @@
 import withBundleAnalyzer from '@next/bundle-analyzer';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
 
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const ENABLE_REACT_COMPILER = process.env.ENABLE_REACT_COMPILER === 'true';
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const IS_WIN = process.platform === 'win32';
+
 
 const INTERNAL_PACKAGES = [
   '@kit/ui',
@@ -26,8 +33,12 @@ const INTERNAL_PACKAGES = [
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  watchOptions: {
+    // Workaround Windows + Turbopack: evita bloqueo del watcher nativo
+    pollIntervalMs: 500,
+  },
   /** Enables hot reloading for local packages without a build step */
-  transpilePackages: INTERNAL_PACKAGES,
+  transpilePackages: IS_WIN ? [] : INTERNAL_PACKAGES,
   images: {
     remotePatterns: getRemotePatterns(),
   },
@@ -36,13 +47,34 @@ const config = {
       fullUrl: true,
     },
   },
-  serverExternalPackages: [],
+   serverExternalPackages: IS_WIN ? [
+   '@kit/ui',
+      '@kit/auth',
+      '@kit/accounts',
+      '@kit/admin',
+      '@kit/team-accounts',
+      '@kit/shared',
+      '@kit/supabase',
+      '@kit/i18n',
+      '@kit/mailers',
+      '@kit/billing-gateway',
+      '@kit/email-templates',
+      '@kit/database-webhooks',
+      '@kit/cms',
+      '@kit/monitoring',
+      '@kit/next',
+      '@kit/notifications',
+    ]
+  : [],
   // needed for supporting dynamic imports for local content
   outputFileTracingIncludes: {
     '/*': ['./content/**/*'],
   },
   redirects: getRedirects,
   turbopack: {
+    // Muy importante en monorepo: limita el root a este app
+    // monorepo root (C:\saas-kit-turbo)
+    root: __dirname,
     resolveExtensions: ['.ts', '.tsx', '.js', '.jsx'],
     resolveAlias: getModulesAliases(),
   },
@@ -63,7 +95,7 @@ const config = {
       '@radix-ui/react-avatar',
       '@radix-ui/react-select',
       'date-fns',
-      ...INTERNAL_PACKAGES,
+      ...(IS_WIN ? [] : INTERNAL_PACKAGES),
     ],
   },
   modularizeImports: {
@@ -142,7 +174,7 @@ function getModulesAliases() {
   const aliases = {};
 
   // the path to the noop module
-  const noopPath = '~/lib/dev-mock-modules';
+  const noopPath = path.join(__dirname, 'src', 'lib', 'dev-mock-modules');
 
   if (excludeSentry) {
     aliases['@sentry/nextjs'] = noopPath;

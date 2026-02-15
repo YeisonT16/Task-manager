@@ -1,4 +1,4 @@
-import { Page, expect } from '@playwright/test';
+/*import { Page, expect } from '@playwright/test';
 import { TOTP } from 'totp-generator';
 
 import { Mailbox } from '../utils/mailbox';
@@ -106,5 +106,25 @@ export class AuthPageObject {
     await this.page.fill('[name="password"]', password);
     await this.page.fill('[name="repeatPassword"]', password);
     await this.page.click('[type="submit"]');
+  }
+}
+*/
+
+import type { Page } from '@playwright/test';
+
+export class AuthPO {
+  constructor(private readonly page: Page) {}
+
+  async gotoSignIn() {
+    
+    await this.page.goto('/auth/sign-in');
+  }
+
+  async signIn(email: string, password: string) {
+    
+    await this.page.locator('input[name="email"]').fill(email);
+    await this.page.locator('input[name="password"]').fill(password);
+
+    await this.page.locator('button[type="submit"]').click();
   }
 }
